@@ -26,8 +26,8 @@ class Post(models.Model):
                                related_name='posts')
     created = models.DateTimeField(auto_now_add=True)
     updated=models.DateTimeField(auto_now=True)
-    views_count=models.PositiveIntegerField(default=0)
     allow_comments = models.BooleanField(default=True, verbose_name="Izohga ruxsat")
+    is_active=models.BooleanField(default=False)
 
     class Meta:
         ordering=['-created']
@@ -47,3 +47,9 @@ class LikePost(models.Model):
 
     def __str__(self):
         return f"{self.user.username} liked {self.post.title}"
+
+
+class ViewsPost(models.Model):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='view')
+    user = models.ForeignKey(Users, on_delete=models.CASCADE, related_name='my_view')
+    created_at = models.DateTimeField(auto_now_add=True)
